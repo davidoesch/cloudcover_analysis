@@ -1,0 +1,85 @@
+# Zentrale Konfiguration – swisstopo Flight Suitability Explorer
+# Verbindliche fachliche Werte (PRD Kap. 3) dürfen nur mit Zustimmung geändert werden.
+
+period:
+  start_year: 2021
+  end_year: 2025
+  season_start: "03-01"        # MM-DD, inklusive
+  season_end: "10-31"          # MM-DD, inklusive
+
+timezone: "Europe/Zurich"      # Tagesdefinition (A10)
+
+grid:
+  crs: "EPSG:2056"
+  cell_size_m: 25000
+  origin_e: 2475000            # Raster auf Vielfache von 25 km (A1)
+  origin_n: 1075000
+  ncols: 15                    # E 2'475'000 – 2'850'000
+  nrows: 9                     # N 1'075'000 – 1'300'000
+  min_ch_share: 0.01           # Zellen mit < 1 % CH-Fläche werden ausgeschlossen (Entscheid 3.12.2026)
+
+thresholds:                    # alle Grenzen inklusiv (A5)
+  cfc_max_pct: 10.0
+  snow_max_pct: 5.0
+  sun_min_elevation_deg: 35.0
+  min_consecutive_hours: 3     # zusammenhängend (A4)
+  min_scl_coverage: 0.70       # konfigurierbar gemäss PRD
+
+scl:
+  snow_class: 11
+  water_class: 6
+  land_classes: [4, 5, 11]             # Nenner des Schneeanteils (A6)
+  coverage_classes: [4, 5, 6, 11]      # Land + Wasser für die 70-%-Abdeckung (A7)
+  max_valid_class: 11                  # Werte > 11 führen zum Abbruch
+
+glaciers:                      # Entscheid B (4.12.2026): Gletscher aus dem Schneeanteil ausnehmen
+  exclude: true                # false = PRD-Regel wörtlich (Klasse 11 inkl. Gletschereis)
+  collection: "ch.swisstopo.swisstlm3d"
+  item: "swisstlm3d_2021-04"   # Ausdehnung zu Beginn des Zeitraums (Gletscher schrumpfen)
+  asset_suffix: ".shp.zip"
+  layer_pattern: "TLM_BODENBEDECKUNG"
+  objektart: "Gletscher"
+
+sun:
+  slot_offset_minutes: 30      # Sonnenhöhe zur Slotmitte hh:30 UTC (A3)
+
+clouds:
+  daytime_hours_utc: [4, 18]   # gespeicherte Slots [start, end) – deckt alle Slots mit Sonne >= 35° ab
+  download_mode: "file"        # "file" (Download + Checksumme) oder "stream" (HTTP-Range, #mode=bytes)
+  keep_raw: true
+  expected_product_version: "v4.2.0"
+
+s2:
+  threads: 4
+
+sources:
+  stac_api: "https://data.geo.admin.ch/api/stac/v1"
+  clouds_collection: "ch.meteoschweiz.ogd-satellite-derived-grid"
+  clouds_archive_item: "archive-ch"
+  clouds_asset_marker: ".msg.cfc.h_ch02."       # Teilstring im realen Asset-Key
+  clouds_daily_asset_marker: ".msg.cfc.d_ch02." # nur für QC-Vergleich
+  s2_collection: "ch.swisstopo.swisseo_s2-sr_v200"
+  s2_scl_suffix: "_scl_20m.tif"                 # Suffix des realen SCL-Asset-Keys
+  s2_no_imagery_asset: "dates_with_no_imagery.csv"
+  boundaries_collection: "ch.swisstopo.swissboundaries3d"
+  boundaries_item: "swissboundaries3d_2026-01"
+  boundaries_asset_suffix: ".gpkg.zip"
+  boundaries_layer: "tlm_landesgebiet"
+  boundaries_country_code: "CH"
+
+paths:
+  data_dir: "data"
+  output_dir: "output"
+  log_dir: "logs"
+
+regions:
+  # End-to-End-Test: 2x2 Zellen Bern–Thun–Berner Oberland, April 2023
+  test:
+    bbox_lv95: [2600000, 1150000, 2650000, 1200000]
+    start: "2023-04-01"
+    end: "2023-04-30"
+  # Gesamte Schweiz, ganzer Untersuchungszeitraum (Saison je Jahr)
+  ch:
+    bbox_lv95: null
+    start: null
+    end: null

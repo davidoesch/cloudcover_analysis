@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Suitability Explorer – Eignung für Luftbildflüge 2021–2025</title>
+<style>
+/*__LEAFLET_CSS__*/
+</style>
+<style>
+/*__APP_CSS__*/
+</style>
+</head>
+<body class="viz-root">
+<header class="top">
+  <div class="title">
+    <h1>Flight Suitability Explorer</h1>
+    <p class="sub" id="subtitle"></p>
+  </div>
+  <div class="controls" role="toolbar" aria-label="Filter">
+    <div class="seg" role="group" aria-label="Ansicht">
+      <button type="button" id="mode-heat" class="on">Heatmap</button>
+      <button type="button" id="mode-day">Tageskarte</button>
+    </div>
+    <label>Jahr <select id="f-year"></select></label>
+    <label>Monat <select id="f-month"></select></label>
+    <span class="datebox">
+      <button type="button" id="d-prev" aria-label="Vorheriger Saisontag">◀</button>
+      <input type="date" id="f-date" aria-label="Datum">
+      <button type="button" id="d-next" aria-label="Nächster Saisontag">▶</button>
+    </span>
+    <label>Karte <select id="f-base">
+      <option value="grau">Landeskarte grau</option>
+      <option value="farbe">Landeskarte farbig</option>
+      <option value="bild">SWISSIMAGE</option>
+    </select></label>
+    <label class="chk"><input type="checkbox" id="f-labels" checked> Werte</label>
+    <span class="export">
+      <select id="x-kind" aria-label="Exportinhalt">
+        <option value="daily">Tagesstatus (Auswahl)</option>
+        <option value="heat">Heatmap-Werte (pro Zelle)</option>
+        <option value="hourly">Stundenwerte (Auswahl)</option>
+      </select>
+      <button type="button" id="x-go">CSV exportieren</button>
+    </span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="mapwrap">
+    <div id="map" aria-label="Karte der Rasterzellen"></div>
+    <p class="maphint" id="maphint"></p>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div class="selhead">
+      <div>
+        <h2 id="sel-title">Schweiz gesamt</h2>
+        <p class="sub" id="sel-sub"></p>
+      </div>
+      <button type="button" id="sel-clear" hidden>Schweiz gesamt</button>
+    </div>
+    <div class="tiles" id="tiles"></div>
+
+    <section class="card" id="day-card">
+      <h3 id="day-title"></h3>
+      <div id="day-body"></div>
+    </section>
+
+    <section class="card">
+      <h3>Jahresvergleich <span class="sub" id="year-sub"></span></h3>
+      <div class="legend" id="legend-status"></div>
+      <div id="chart-year"></div>
+      <details><summary>Tabelle</summary><div id="table-year"></div></details>
+    </section>
+
+    <section class="card">
+      <h3>Monatsstatistik <span class="sub" id="month-sub"></span></h3>
+      <div id="chart-month"></div>
+      <details><summary>Tabelle</summary><div id="table-month"></div></details>
+    </section>
+  </aside>
+
+  <section class="card calendar">
+    <h3>Saisonkalender <span class="sub" id="cal-sub"></span></h3>
+    <div class="legend" id="legend-cal"></div>
+    <div id="calendar"></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<script>
+//__LEAFLET_JS__
+</script>
+<script>
+//__DATA__
+</script>
+<script>
+//__APP_JS__
+</script>
+</body>
+</html>
